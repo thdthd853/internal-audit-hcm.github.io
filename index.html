@@ -201,7 +201,7 @@
     </header>
 
     <!-- 중앙 업무 선택 인터페이스 -->
-    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-12 flex flex-col items-center justify-center">
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 flex flex-col items-center justify-center">
       <div class="text-center max-w-2xl mb-7 sm:mb-10">
         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-navy-800 mb-3">
           업무 선택
@@ -214,7 +214,7 @@
         </p>
       </div>
 
-      <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
+      <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         <!-- 1. 내부심사 -->
         <button type="button" id="btnGoAudit"
           class="group text-left bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-navy-800/40 hover:-translate-y-1 active:scale-[0.99] transition-all duration-200 flex flex-col justify-between min-h-[190px] sm:min-h-[240px]">
@@ -270,6 +270,38 @@
           <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-indigo-800">
             <span>관리감독자 평가 페이지로 이동</span>
             <span class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-indigo-700 group-hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        </button>
+
+        <!-- 3. 전동 팔레트 실기시험 -->
+        <button type="button" id="btnGoPallet"
+          class="group text-left bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-amber-600/40 hover:-translate-y-1 active:scale-[0.99] transition-all duration-200 flex flex-col justify-between min-h-[190px] sm:min-h-[240px]">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-md group-hover:bg-amber-700 transition">
+                <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                이용 가능
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 group-hover:text-amber-700 transition">
+              전동 팔레트 실기시험
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed break-keep">
+              전동 팔레트 트럭 인증평가 채점표 작성, 현장 즉시 감점·실격 판정, 다수 인원 연속 채점 및 1인 1쪽 Word(.docx) 저장을 지원합니다.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-amber-700">
+            <span>전동 팔레트 실기시험 페이지로 이동</span>
+            <span class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
@@ -698,6 +730,440 @@
           전체 평가 목록 초기화
         </button>
         <button type="button" id="btnSupExportWordMobile"
+          class="min-h-[46px] rounded-2xl bg-blue-700 active:bg-blue-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Word(.docx) 저장
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- [페이지 4] 전동 팔레트 실기시험 (PC 와이드 & 모바일 세로 완전 반응형) -->
+  <!-- =================================================================== -->
+  <div id="palletPage" class="hidden min-h-screen w-full bg-slate-100 pb-28 lg:pb-10">
+    <!-- 상단 고정 헤더 -->
+    <header class="sticky top-0 z-30 w-full bg-navy-800 text-white shadow-md">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" id="btnBackFromPallet" title="HCM 안전보건 첫페이지로"
+            class="p-2 rounded-xl bg-white/15 hover:bg-white/25 active:bg-white/30 transition shrink-0" aria-label="첫페이지로 이동">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">전동 팔레트 실기시험</h1>
+              <span id="palHeaderCount" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-400/25 text-amber-100 whitespace-nowrap">
+                총 1명
+              </span>
+            </div>
+            <p class="text-[11px] text-blue-200 hidden sm:block">전동 팔레트 트럭 인증평가 채점표 다수 인원 연속 채점 및 Word(.docx) 출력</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" id="btnPalPreviewA4"
+            class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 active:bg-white/30 text-xs font-bold transition">
+            A4 미리보기
+          </button>
+          <button type="button" id="btnPalExportWordTop"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-xs font-bold text-white shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Word(.docx) 저장
+          </button>
+        </div>
+      </div>
+
+      <!-- 모바일 전용 채점표 선택 드롭다운 바 -->
+      <div class="lg:hidden bg-white text-slate-900 border-b border-slate-200 px-3 py-2 flex items-center gap-2">
+        <div class="relative flex-1 min-w-0">
+          <label for="palMobilePersonSelect" class="sr-only">채점표 선택</label>
+          <select id="palMobilePersonSelect"
+            class="w-full appearance-none pl-3 pr-9 py-2 rounded-xl border border-amber-300 bg-amber-50/50 text-xs sm:text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 cursor-pointer truncate transition">
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5 text-navy-800">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+        <button type="button" id="btnPalAddMobileBar"
+          class="shrink-0 px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-[11px] font-extrabold text-amber-800 whitespace-nowrap active:bg-amber-100 transition">
+          + 인원 추가
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 반응형 레이아웃 (PC: 좌측 채점 대상자 목록 + 우측 채점표 / 모바일: 1열 풀폭) -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- [PC 전용 좌측 사이드바] 채점 대상자 목록 및 연속 추가 -->
+      <aside class="hidden lg:flex lg:col-span-4 xl:col-span-3 flex-col gap-3 sticky top-20">
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-navy-800">채점 대상자 목록</h2>
+            <span id="palSidebarCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">1명</span>
+          </div>
+
+          <div id="palSidebarPersonList" class="p-2.5 space-y-2 max-h-[48vh] overflow-y-auto"></div>
+
+          <div class="p-3 bg-slate-50 border-t border-slate-200 space-y-2">
+            <div class="text-[11px] font-bold text-slate-500">다음 응시자 채점표 추가</div>
+            <button type="button" id="btnPalAddSide"
+              class="w-full py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shadow-sm">
+              + 다음 인원 추가
+            </button>
+          </div>
+        </section>
+
+        <!-- PC Word 저장 요약 카드 -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div>
+            <div class="text-xs font-extrabold text-slate-800">Word(.docx) 일괄 저장</div>
+            <p id="palSidebarExportInfo" class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+              작성된 모든 채점표가 1인당 1쪽(A4)씩 하나의 Word 파일로 저장됩니다.
+            </p>
+          </div>
+          <button type="button" id="btnPalExportWordSide"
+            class="w-full py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Word(.docx) 파일로 저장
+          </button>
+          <button type="button" id="btnPalClearAll"
+            class="w-full py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition">
+            전체 평가 목록 초기화
+          </button>
+        </section>
+      </aside>
+
+      <!-- [우측 메인 영역] 현재 선택된 응시자의 채점표 편집 화면 -->
+      <main class="lg:col-span-8 xl:col-span-9 space-y-4">
+
+        <!-- 현재 채점표 상태 및 관리 바 -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="palCurrentIndexBadge" class="px-2.5 py-1 rounded-xl bg-navy-800 text-white text-xs font-extrabold shrink-0">1 / 1</span>
+            <div class="min-w-0">
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">전동 팔레트 트럭 인증평가 채점표</h2>
+              <p id="palCurrentSubLabel" class="text-[11px] text-slate-500 truncate mt-0.5">성명 미입력 · 자동 임시저장 중</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btnPalResetCurrent"
+              class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600 transition">
+              현재 초기화
+            </button>
+            <button type="button" id="btnPalDeleteCurrent"
+              class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700 transition">
+              삭제
+            </button>
+          </div>
+        </section>
+
+        <!-- 1. 기본 정보 입력 (날짜, 감독관, 파트, 시간, 성명, 자동 점수) -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h3 class="text-sm font-extrabold text-navy-800">1. 평가 기본 정보</h3>
+            <span id="palStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              자동 채점 적용 중
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="palEvalDate" class="text-xs font-bold text-slate-700">날짜</label>
+              <input type="date" id="palEvalDate"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="palSupervisor" class="text-xs font-bold text-slate-700">감독관</label>
+              <input type="text" id="palSupervisor" placeholder="감독관 성명"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="palPart" class="text-xs font-bold text-slate-700">파트</label>
+              <input type="text" id="palPart" placeholder="예: 기흥1, 화성1A"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="palEvalTime" class="text-xs font-bold text-slate-700">시간</label>
+              <input type="text" id="palEvalTime" placeholder="예: 14:00, 오전"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="palName" class="text-xs font-bold text-slate-700">성명 (응시자)</label>
+              <input type="text" id="palName" placeholder="응시자 성명"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="palFinalScoreDisplay" class="text-xs font-bold text-slate-700">점수 (자동 계산)</label>
+              <input type="text" id="palFinalScoreDisplay" readonly value="100점"
+                class="w-full px-3 py-2.5 rounded-xl border-2 border-navy-800/30 bg-blue-50/50 text-sm font-extrabold text-center text-navy-900 cursor-default focus:outline-none" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 영역별 실시간 점수 요약 (조종 / 안정성 / 작업 / 감점) -->
+        <div id="palCategorySummary" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+        <!-- 2. 채점 항목 선택 및 감점 (드롭다운 — 기본 만점, 현장 즉시 감점) -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 pb-2 border-b border-slate-100">
+            <div>
+              <h3 class="text-sm font-extrabold text-amber-800">2. 실기 채점 항목 선택 및 감점 (드롭다운)</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">
+                감점하지 않은 항목은 자동으로 <strong>만점</strong> 처리됩니다. 감점이 필요한 항목만 선택해 점수를 차감하세요.
+              </p>
+            </div>
+            <button type="button" id="btnPalAllFull"
+              class="self-start sm:self-auto px-2.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700 transition">
+              전체 만점 초기화
+            </button>
+          </div>
+
+          <!-- 항목 선택 드롭다운 -->
+          <div class="space-y-1.5">
+            <label for="palItemSelect" class="text-xs font-bold text-slate-700">채점할 항목 선택 (총 19개 항목 · 만점 100점)</label>
+            <div class="relative">
+              <select id="palItemSelect"
+                class="w-full appearance-none pl-3.5 pr-10 py-3 rounded-xl border-2 border-amber-200 bg-amber-50/40 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:border-amber-600 cursor-pointer">
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-amber-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 선택된 항목 상세 및 즉시 감점 패널 -->
+          <div id="palSelectedCard" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span id="palSelCat" class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">조종</span>
+                <span id="palSelNo" class="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-extrabold">항목 1</span>
+                <span id="palSelMax" class="px-2 py-0.5 rounded-lg bg-blue-100 text-navy-800 text-[11px] font-extrabold">배점 5점</span>
+              </div>
+              <span id="palSelCurScore" class="text-xs font-extrabold text-emerald-700">현재 5 / 5점 (감점 0점)</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <p id="palSelText" class="text-sm sm:text-base font-bold text-slate-900 leading-snug break-keep"></p>
+              <div class="rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs text-slate-600 whitespace-pre-line">
+                <span class="font-bold text-slate-700">평가기준:</span> <span id="palSelCriteria">-</span>
+              </div>
+            </div>
+
+            <!-- 빠른 감점 조작 바 -->
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" id="btnPalDeductMinus1"
+                class="min-h-[42px] rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white text-xs font-extrabold shadow-sm transition">
+                −1점 감점
+              </button>
+              <button type="button" id="btnPalDeductPlus1"
+                class="min-h-[42px] rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+                +1점 복구
+              </button>
+              <button type="button" id="btnPalDeductReset"
+                class="min-h-[42px] rounded-xl bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">
+                만점 복원
+              </button>
+              <button type="button" id="btnPalDeductZero"
+                class="min-h-[42px] rounded-xl bg-rose-50 border border-rose-300 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                0점 처리
+              </button>
+            </div>
+
+            <!-- 항목 배점별 원터치 감점 선택 버튼 -->
+            <div id="palDeductButtons" class="flex flex-wrap gap-1.5"></div>
+
+            <div class="flex items-center justify-between pt-1">
+              <button type="button" id="btnPalPrevItem"
+                class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+                ← 이전 항목
+              </button>
+              <span id="palItemProgress" class="text-[11px] font-bold text-slate-500">1 / 19</span>
+              <button type="button" id="btnPalNextItem"
+                class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+                다음 항목 →
+              </button>
+            </div>
+          </div>
+
+          <!-- 감점된 항목 요약 및 전체 펼치기 -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-700">감점 항목 요약</span>
+              <button type="button" id="btnPalToggleAllList"
+                class="text-xs font-bold text-amber-700 hover:underline">
+                전체 19개 항목 현황 펼치기 ▼
+              </button>
+            </div>
+            <div id="palModifiedList" class="space-y-1.5"></div>
+            <div id="palAllItemsWrap" class="hidden pt-2 border-t border-slate-100 overflow-x-auto">
+              <div id="palAllItemsTable" class="space-y-1.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 감점사항 (간편 체크 / 실격 판정) -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div>
+              <h3 class="text-sm font-extrabold text-rose-800">3. 감점사항 (간편 체크 · 실격 판정)</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">실격 항목 체크 시 채점 결과와 관계없이 최종 점수가 <strong>'실격'</strong>으로 표기됩니다.</p>
+            </div>
+          </div>
+
+          <!-- 1) 과속 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10.5px] font-extrabold">감점 1</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900">과속</span>
+                <span class="text-[11px] font-bold text-rose-700">(-10점 · 중복 감점 없음)</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">평가기준: 평가자 판단 시 과속 및 과격</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 shrink-0">
+              <button type="button" data-pal-overspeed="false"
+                class="pal-overspeed-btn px-3 py-2 rounded-xl border text-xs font-bold transition">
+                해당없음 (0점)
+              </button>
+              <button type="button" data-pal-overspeed="true"
+                class="pal-overspeed-btn px-3 py-2 rounded-xl border text-xs font-bold transition">
+                과속 (-10점)
+              </button>
+            </div>
+          </div>
+
+          <!-- 2) 시간 초과 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10.5px] font-extrabold">감점 2</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900">시간 초과</span>
+                <span class="text-[11px] font-bold text-rose-700">(-10점 / 실격)</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">평가기준: 5분 초과 -10점 / 10분 초과 실격</p>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 shrink-0">
+              <button type="button" data-pal-timeover="none"
+                class="pal-timeover-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">
+                해당없음
+              </button>
+              <button type="button" data-pal-timeover="over5"
+                class="pal-timeover-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">
+                5분 초과 (-10)
+              </button>
+              <button type="button" data-pal-timeover="over10"
+                class="pal-timeover-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">
+                10분 초과 (실격)
+              </button>
+            </div>
+          </div>
+
+          <!-- 3) 라인 터치 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10.5px] font-extrabold">감점 3</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900">라인 터치</span>
+                <span class="text-[11px] font-bold text-rose-700">(-10점 / 실격)</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">평가기준: 터치 1회 -10점 / 터치 2회 실격</p>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 shrink-0">
+              <button type="button" data-pal-linetouch="none"
+                class="pal-linetouch-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">
+                해당없음
+              </button>
+              <button type="button" data-pal-linetouch="touch1"
+                class="pal-linetouch-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">
+                1회 (-10)
+              </button>
+              <button type="button" data-pal-linetouch="touch2"
+                class="pal-linetouch-btn px-2.5 py-2 rounded-xl border text-xs font-bold transition">
+                2회 (실격)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 비고 (시험 시간 & 기타 감점) -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3.5">
+          <h3 class="text-sm font-extrabold text-navy-800 pb-2 border-b border-slate-100">4. 비고 (시험 시간 및 기타 감점)</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <!-- 시험 시간 (00분 00초 표기) -->
+            <div class="md:col-span-5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-700">시험 시간</span>
+                <span id="palTestTimePreview" class="px-2 py-0.5 rounded-md bg-blue-50 text-navy-800 text-[11px] font-extrabold">
+                  표기: 00분 00초
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="relative">
+                  <input type="number" id="palTestMin" min="0" max="99" step="1" placeholder="00"
+                    class="w-full pl-3 pr-9 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+                  <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-bold text-slate-500">분</span>
+                </div>
+                <div class="relative">
+                  <input type="number" id="palTestSec" min="0" max="59" step="1" placeholder="00"
+                    class="w-full pl-3 pr-9 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800" />
+                  <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-bold text-slate-500">초</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 기타 감점 -->
+            <div class="md:col-span-7 flex flex-col gap-1.5">
+              <label for="palEtcDeduct" class="text-xs font-bold text-slate-700">기타 감점 (자유 기입)</label>
+              <textarea id="palEtcDeduct" rows="2" placeholder="기타 감점 사유 또는 특이사항을 입력하세요 (미입력 시 '-' 표기)"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 resize-y focus:outline-none focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 다음 응시자 이어서 채점하기 카드 -->
+        <section class="bg-gradient-to-r from-amber-50 via-white to-blue-50 rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">다음 응시자 이어서 채점하기</h3>
+            <p class="text-xs text-slate-600 mt-0.5 break-keep">
+              한 명의 채점을 마친 뒤 다음 인원을 추가하세요. (날짜·감독관·시간이 자동으로 승계됩니다)
+            </p>
+          </div>
+          <button type="button" id="btnPalAddMain"
+            class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition whitespace-nowrap shrink-0">
+            + 다음 인원 추가
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <!-- 모바일 전용 하단 고정 액션 바 -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <div class="max-w-xl mx-auto grid grid-cols-2 gap-2">
+        <button type="button" id="btnPalClearAllMobile"
+          class="min-h-[46px] rounded-2xl border border-rose-200 bg-rose-50 active:bg-rose-100 text-rose-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          전체 평가 목록 초기화
+        </button>
+        <button type="button" id="btnPalExportWordMobile"
           class="min-h-[46px] rounded-2xl bg-blue-700 active:bg-blue-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -1469,6 +1935,7 @@
       state.activePage = page;
       document.getElementById('homePage').classList.toggle('hidden', page !== 'home');
       document.getElementById('supervisorPage').classList.toggle('hidden', page !== 'supervisor');
+      document.getElementById('palletPage').classList.toggle('hidden', page !== 'pallet');
       document.getElementById('auditPage').classList.toggle('hidden', page !== 'audit');
 
       if (page === 'home') {
@@ -1476,6 +1943,9 @@
       } else if (page === 'supervisor') {
         document.title = '관리감독자 평가 - HCM 안전보건';
         initSupervisorPageIfNeeded();
+      } else if (page === 'pallet') {
+        document.title = '전동 팔레트 실기시험 - HCM 안전보건';
+        initPalletPageIfNeeded();
       } else if (page === 'audit') {
         document.title = 'HCM 내부심사';
         if (!state.auditInitialized) {
@@ -3005,11 +3475,13 @@
     }
 
     function initEvents() {
-      // 첫페이지 <-> 내부심사 / 관리감독자 평가 이동
+      // 첫페이지 <-> 내부심사 / 관리감독자 평가 / 전동 팔레트 실기시험 이동
       document.getElementById('btnGoAudit').addEventListener('click', () => navigateToPage('audit'));
       document.getElementById('btnGoSupervisor').addEventListener('click', () => navigateToPage('supervisor'));
+      document.getElementById('btnGoPallet').addEventListener('click', () => navigateToPage('pallet'));
       document.getElementById('btnGoHomeFromAudit').addEventListener('click', () => navigateToPage('home'));
       document.getElementById('btnBackFromSupervisor').addEventListener('click', () => navigateToPage('home'));
+      document.getElementById('btnBackFromPallet').addEventListener('click', () => navigateToPage('home'));
 
       // 문서 선택 드롭다운 변경
       document.getElementById('sheetSelect').addEventListener('change', (e) => {
@@ -3034,6 +3506,8 @@
         closePreviewModal();
         if (mode === 'supervisor') {
           exportSupervisorWord();
+        } else if (mode === 'pallet') {
+          exportPalletWord();
         } else {
           exportExcel();
         }
@@ -5276,10 +5750,1098 @@
       });
     }
 
+
+    /**********************************************************************
+     * 19. 전동 팔레트 실기시험 모듈 (채점표, 현장 감점/실격, 다수 인원, 1인 1쪽 Word .docx)
+     **********************************************************************/
+    const PAL_STORAGE_KEY = 'hcm_pallet_exam_v1';
+
+    // 전동 팔레트 트럭 인증평가 채점표 원본 기준 (3개 영역 19개 항목, 총 100점)
+    const PAL_ITEMS = [
+      { id: 'p1',  category: '조종',   catTotal: 30, no: 1, text: '작업 시 기관회전상태', max: 5, criteria: '-' },
+      { id: 'p2',  category: '조종',   catTotal: 30, no: 2, text: '주 브레이크 사용', max: 5, criteria: '정지 위치에서 사용 여부' },
+      { id: 'p3',  category: '조종',   catTotal: 30, no: 3, text: '핸들 조작', max: 5, criteria: '-' },
+      { id: 'p4',  category: '조종',   catTotal: 30, no: 4, text: '각종 레버 조작', max: 5, criteria: '상황별 레버 조작' },
+      { id: 'p5',  category: '조종',   catTotal: 30, no: 5, text: '코너 서행 운전(직진속도보다 감속운전)', max: 5, criteria: '코너 총 8번\n미감속 1회당 -1' },
+      { id: 'p6',  category: '조종',   catTotal: 30, no: 6, text: '돌발 (브레이크 사용)', max: 5, criteria: '돌발 위치에서 사용 여부' },
+
+      { id: 'p7',  category: '안정성', catTotal: 20, no: 1, text: '장애물 주시', max: 8, criteria: '주변 확인 능력' },
+      { id: 'p8',  category: '안정성', catTotal: 20, no: 2, text: '작업종료 시 레버 위치 및 시동 off 여부', max: 3, criteria: '실시 여부' },
+      { id: 'p9',  category: '안정성', catTotal: 20, no: 3, text: '출발 위치에서 포크 높이', max: 3, criteria: '-' },
+      { id: 'p10', category: '안정성', catTotal: 20, no: 4, text: '출발선 도착 시 포크 높이', max: 3, criteria: '-' },
+      { id: 'p11', category: '안정성', catTotal: 20, no: 5, text: '포크 지면 터치', max: 3, criteria: '주차 시' },
+
+      { id: 'p12', category: '작업',   catTotal: 50, no: 1, text: '돌발 (리버스 안전스위치)', max: 5, criteria: '안전스위치 정상작동 여부' },
+      { id: 'p13', category: '작업',   catTotal: 50, no: 2, text: '화물 적재', max: 6, criteria: '정위치 적재' },
+      { id: 'p14', category: '작업',   catTotal: 50, no: 3, text: '화물 하차', max: 6, criteria: '하차위치 20cm 초과' },
+      { id: 'p15', category: '작업',   catTotal: 50, no: 4, text: 'T자 구간 전진 주행', max: 8, criteria: '-', mergeCriteriaNext: true },
+      { id: 'p16', category: '작업',   catTotal: 50, no: 5, text: 'T자 구간 후진 주행', max: 8, criteria: '-', mergeCriteriaContinue: true },
+      { id: 'p17', category: '작업',   catTotal: 50, no: 6, text: '화물 적재 후 전진 주행', max: 6, criteria: '화물 흔들림 여부', mergeCriteriaNext: true },
+      { id: 'p18', category: '작업',   catTotal: 50, no: 7, text: '화물 적재 후 후진 주행', max: 6, criteria: '화물 흔들림 여부', mergeCriteriaContinue: true },
+      { id: 'p19', category: '작업',   catTotal: 50, no: 8, text: '팔레트 포크 삽입 정도', max: 5, criteria: '남은 부분 20cm 이상' }
+    ];
+
+    const palState = {
+      initialized: false,
+      list: [],
+      currentIndex: 0,
+      selectedItemId: 'p1',
+      showAllItems: false
+    };
+
+    function createPalletRecord(inheritFrom = null) {
+      return {
+        id: 'pal_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+        evalDate: inheritFrom?.evalDate || getTodayISO(),
+        supervisor: inheritFrom?.supervisor || '',
+        part: '',
+        evalTime: inheritFrom?.evalTime || '',
+        name: '',
+        deductions: {},    // { [itemId]: number (0 ~ max) }, 미기재 시 0(만점)
+        overspeed: false,  // true => -10점 (중복 감점 없음)
+        timeOver: 'none',  // 'none' | 'over5' (-10점) | 'over10' (실격)
+        lineTouch: 'none', // 'none' | 'touch1' (-10점) | 'touch2' (실격)
+        testMin: '',
+        testSec: '',
+        etcDeduct: ''
+      };
+    }
+
+    function getCurrentPal() {
+      if (!palState.list.length) {
+        palState.list.push(createPalletRecord());
+        palState.currentIndex = 0;
+      }
+      if (palState.currentIndex >= palState.list.length) {
+        palState.currentIndex = palState.list.length - 1;
+      }
+      return palState.list[palState.currentIndex];
+    }
+
+    function savePalStorage() {
+      try {
+        localStorage.setItem(PAL_STORAGE_KEY, JSON.stringify({
+          list: palState.list,
+          currentIndex: palState.currentIndex
+        }));
+      } catch (e) {
+        console.warn('전동 팔레트 실기시험 임시저장 실패:', e);
+      }
+    }
+
+    function loadPalStorage() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PAL_STORAGE_KEY) || 'null');
+        if (raw && Array.isArray(raw.list) && raw.list.length > 0) {
+          palState.list = raw.list.map(r => ({
+            ...createPalletRecord(),
+            ...r,
+            deductions: r.deductions || {}
+          }));
+          palState.currentIndex = Math.min(Math.max(0, Number(raw.currentIndex) || 0), palState.list.length - 1);
+          return;
+        }
+      } catch (e) {
+        console.warn('전동 팔레트 실기시험 로드 실패:', e);
+      }
+      palState.list = [createPalletRecord()];
+      palState.currentIndex = 0;
+    }
+
+    function getPalItemDeduction(rec, item) {
+      const raw = Number(rec.deductions?.[item.id] ?? 0);
+      if (isNaN(raw) || raw <= 0) return 0;
+      return Math.min(item.max, Math.floor(raw));
+    }
+
+    function computePalletScores(rec) {
+      const catSums = { '조종': 0, '안정성': 0, '작업': 0 };
+      let baseSum = 0;
+      PAL_ITEMS.forEach(item => {
+        const ded = getPalItemDeduction(rec, item);
+        const earned = Math.max(0, item.max - ded);
+        catSums[item.category] = (catSums[item.category] || 0) + earned;
+        baseSum += earned;
+      });
+
+      const overspeedPts = rec.overspeed ? -10 : 0;
+      const timeOverPts = rec.timeOver === 'over5' ? -10 : 0;
+      const lineTouchPts = rec.lineTouch === 'touch1' ? -10 : 0;
+      const isDisqualified = rec.timeOver === 'over10' || rec.lineTouch === 'touch2';
+      const penaltySum = overspeedPts + timeOverPts + lineTouchPts; // 0 or negative
+      const finalNumeric = Math.max(0, baseSum + penaltySum);
+      const displayScore = isDisqualified ? '실격' : `${finalNumeric}점`;
+      const tableScore = isDisqualified ? '실격' : String(finalNumeric);
+
+      return {
+        catSums,
+        baseSum,
+        overspeedPts,
+        timeOverPts,
+        lineTouchPts,
+        penaltySum,
+        isDisqualified,
+        finalNumeric,
+        displayScore,
+        tableScore
+      };
+    }
+
+    function formatPalletTestTime(minVal, secVal) {
+      const m = Math.max(0, parseInt(minVal, 10) || 0);
+      const s = Math.min(59, Math.max(0, parseInt(secVal, 10) || 0));
+      return `${String(m).padStart(2, '0')}분 ${String(s).padStart(2, '0')}초`;
+    }
+
+    function initPalletPageIfNeeded() {
+      if (!palState.initialized) {
+        palState.initialized = true;
+        loadPalStorage();
+      }
+      renderPalletAll();
+    }
+
+    function renderPalPersonNavigation() {
+      const total = palState.list.length;
+      document.getElementById('palHeaderCount').textContent = `총 ${total}명`;
+      document.getElementById('palSidebarCount').textContent = `${total}명`;
+      document.getElementById('palSidebarExportInfo').textContent =
+        `현재 작성된 ${total}명의 채점표가 1인당 1쪽(총 ${total}쪽, A4)으로 하나의 Word(.docx) 파일에 저장됩니다.`;
+
+      // PC 사이드바 목록
+      const sideEl = document.getElementById('palSidebarPersonList');
+      sideEl.innerHTML = palState.list.map((rec, idx) => {
+        const active = idx === palState.currentIndex;
+        const sc = computePalletScores(rec);
+        const displayName = rec.name.trim() || `응시자 ${idx + 1}`;
+        const subInfo = [rec.part.trim(), rec.evalTime.trim()].filter(Boolean).join(' · ') || '파트/시간 미입력';
+        const scoreCls = sc.isDisqualified ? 'text-rose-700' : 'text-navy-800';
+
+        return `
+          <div data-pal-select="${idx}"
+            class="cursor-pointer rounded-xl border p-2.5 transition ${
+              active
+                ? 'border-amber-600 bg-amber-50/70 ring-1 ring-amber-600/30 shadow-sm'
+                : 'border-slate-200 bg-white hover:bg-slate-50'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[11px] font-extrabold text-slate-400">${idx + 1}.</span>
+                <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(displayName)}</span>
+              </div>
+              <span class="text-xs font-extrabold shrink-0 ${scoreCls}">${escapeHtml(sc.displayScore)}</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500">
+              <span class="truncate">${escapeHtml(subInfo)}</span>
+              ${sc.isDisqualified ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-extrabold shrink-0">실격</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 모바일 상단 채점표 선택 드롭다운
+      const mobSelect = document.getElementById('palMobilePersonSelect');
+      if (mobSelect) {
+        mobSelect.innerHTML = palState.list.map((rec, idx) => {
+          const sc = computePalletScores(rec);
+          const displayName = rec.name.trim() || `응시자 ${idx + 1}`;
+          const partInfo = rec.part.trim() ? ` / ${rec.part.trim()}` : '';
+          const label = `${idx + 1}. ${displayName}${partInfo} (${sc.displayScore})`;
+          return `<option value="${idx}">${escapeHtml(label)}</option>`;
+        }).join('');
+        mobSelect.value = String(palState.currentIndex);
+      }
+    }
+
+    function renderPalMetaAndScoreUI() {
+      const rec = getCurrentPal();
+      const sc = computePalletScores(rec);
+
+      document.getElementById('palCurrentIndexBadge').textContent = `${palState.currentIndex + 1} / ${palState.list.length}`;
+      document.getElementById('palCurrentSubLabel').textContent =
+        `${rec.name.trim() || '성명 미입력'} · ${rec.part.trim() || '파트 미입력'} · 최종 ${sc.displayScore}`;
+
+      document.getElementById('palEvalDate').value = rec.evalDate || '';
+      document.getElementById('palSupervisor').value = rec.supervisor || '';
+      document.getElementById('palPart').value = rec.part || '';
+      document.getElementById('palEvalTime').value = rec.evalTime || '';
+      document.getElementById('palName').value = rec.name || '';
+
+      const scoreEl = document.getElementById('palFinalScoreDisplay');
+      scoreEl.value = sc.displayScore;
+      scoreEl.className = sc.isDisqualified
+        ? 'w-full px-3 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm font-extrabold text-center text-rose-700 cursor-default focus:outline-none'
+        : 'w-full px-3 py-2.5 rounded-xl border-2 border-navy-800/30 bg-blue-50/50 text-sm font-extrabold text-center text-navy-900 cursor-default focus:outline-none';
+
+      const statusBadge = document.getElementById('palStatusBadge');
+      if (sc.isDisqualified) {
+        statusBadge.textContent = '실격 판정';
+        statusBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300';
+      } else {
+        statusBadge.textContent = '자동 채점 적용 중';
+        statusBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+
+      document.getElementById('palTestMin').value = rec.testMin ?? '';
+      document.getElementById('palTestSec').value = rec.testSec ?? '';
+      document.getElementById('palTestTimePreview').textContent = `표기: ${formatPalletTestTime(rec.testMin, rec.testSec)}`;
+      document.getElementById('palEtcDeduct').value = rec.etcDeduct || '';
+    }
+
+    function renderPalScoringSection() {
+      const rec = getCurrentPal();
+      const sc = computePalletScores(rec);
+
+      // 1) 4칸 실시간 요약 (조종 / 안정성 / 작업 / 감점)
+      const cats = [
+        { name: '조종', max: 30 },
+        { name: '안정성', max: 20 },
+        { name: '작업', max: 50 }
+      ];
+      const catCardsHtml = cats.map(c => {
+        const val = sc.catSums[c.name] ?? c.max;
+        const full = val === c.max;
+        return `
+          <div class="bg-white rounded-2xl border ${full ? 'border-slate-200' : 'border-amber-300 bg-amber-50/40'} px-3 py-2.5 shadow-sm flex flex-col">
+            <span class="text-[11px] font-bold text-slate-500 truncate">${c.name}</span>
+            <div class="flex items-baseline gap-1 mt-0.5">
+              <span class="text-base font-extrabold ${full ? 'text-navy-900' : 'text-amber-700'}">${val}</span>
+              <span class="text-[11px] font-semibold text-slate-400">/ ${c.max}점</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const penaltyCardHtml = sc.isDisqualified
+        ? `<div class="bg-rose-50 rounded-2xl border border-rose-300 px-3 py-2.5 shadow-sm flex flex-col">
+             <span class="text-[11px] font-bold text-rose-600 truncate">감점사항 판정</span>
+             <div class="flex items-baseline gap-1 mt-0.5">
+               <span class="text-base font-extrabold text-rose-700">실격</span>
+             </div>
+           </div>`
+        : `<div class="bg-white rounded-2xl border ${sc.penaltySum < 0 ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200'} px-3 py-2.5 shadow-sm flex flex-col">
+             <span class="text-[11px] font-bold text-slate-500 truncate">감점사항</span>
+             <div class="flex items-baseline gap-1 mt-0.5">
+               <span class="text-base font-extrabold ${sc.penaltySum < 0 ? 'text-rose-700' : 'text-emerald-700'}">${sc.penaltySum}</span>
+               <span class="text-[11px] font-semibold text-slate-400">점</span>
+             </div>
+           </div>`;
+
+      document.getElementById('palCategorySummary').innerHTML = catCardsHtml + penaltyCardHtml;
+
+      // 2) 드롭다운 옵션 구성 (<optgroup>별)
+      const selectEl = document.getElementById('palItemSelect');
+      selectEl.innerHTML = cats.map(c => {
+        const items = PAL_ITEMS.filter(it => it.category === c.name);
+        return `
+          <optgroup label="${c.name} (총 ${c.max}점)">
+            ${items.map(it => {
+              const ded = getPalItemDeduction(rec, it);
+              const earned = it.max - ded;
+              const prefix = ded === 0 ? `만점 ${earned}점` : `★감점 -${ded} → ${earned}점`;
+              return `<option value="${it.id}">[${prefix}] ${it.no}. ${escapeHtml(it.text)}</option>`;
+            }).join('')}
+          </optgroup>
+        `;
+      }).join('');
+      selectEl.value = palState.selectedItemId;
+
+      // 3) 선택된 항목 상세 카드
+      const selIdx = Math.max(0, PAL_ITEMS.findIndex(it => it.id === palState.selectedItemId));
+      const selItem = PAL_ITEMS[selIdx];
+      const curDed = getPalItemDeduction(rec, selItem);
+      const curEarned = selItem.max - curDed;
+
+      document.getElementById('palSelCat').textContent = `${selItem.category} (${selItem.catTotal}점)`;
+      document.getElementById('palSelNo').textContent = `순번 ${selItem.no}`;
+      document.getElementById('palSelMax').textContent = `배점 ${selItem.max}점`;
+      const curScoreEl = document.getElementById('palSelCurScore');
+      curScoreEl.textContent = curDed === 0
+        ? `현재 ${curEarned} / ${selItem.max}점 (만점)`
+        : `현재 ${curEarned} / ${selItem.max}점 (감점 -${curDed}점)`;
+      curScoreEl.className = curDed === 0
+        ? 'text-xs font-extrabold text-emerald-700'
+        : 'text-xs font-extrabold text-rose-700';
+
+      document.getElementById('palSelText').textContent = selItem.text;
+      document.getElementById('palSelCriteria').textContent = selItem.criteria;
+      document.getElementById('palItemProgress').textContent = `${selIdx + 1} / ${PAL_ITEMS.length}`;
+
+      // 배점별 원터치 감점 선택 버튼 (0 ~ max)
+      const btnHtml = [];
+      for (let d = 0; d <= selItem.max; d++) {
+        const earned = selItem.max - d;
+        const active = curDed === d;
+        let cls = 'px-2.5 py-1.5 rounded-xl border text-xs font-bold transition ';
+        if (active && d === 0) cls += 'bg-emerald-700 border-emerald-700 text-white shadow-sm';
+        else if (active && earned === 0) cls += 'bg-rose-700 border-rose-700 text-white shadow-sm';
+        else if (active) cls += 'bg-amber-600 border-amber-600 text-white shadow-sm';
+        else cls += 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100';
+
+        const label = d === 0 ? `만점 (${earned}점)` : `-${d} (${earned}점)`;
+        btnHtml.push(`<button type="button" data-pal-set-deduct="${d}" class="${cls}">${label}</button>`);
+      }
+      document.getElementById('palDeductButtons').innerHTML = btnHtml.join('');
+
+      // 4) 감점된 항목 요약
+      const modified = PAL_ITEMS.filter(it => getPalItemDeduction(rec, it) > 0);
+      const modEl = document.getElementById('palModifiedList');
+      if (!modified.length) {
+        modEl.innerHTML = `
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 px-3 py-2.5 text-xs font-semibold text-emerald-800">
+            모든 19개 채점 항목이 기본값 <strong>만점 (100점)</strong>으로 적용되어 있습니다. 감점이 필요한 항목만 드롭다운에서 선택해 감점하세요.
+          </div>
+        `;
+      } else {
+        modEl.innerHTML = modified.map(it => {
+          const ded = getPalItemDeduction(rec, it);
+          const earned = it.max - ded;
+          const pillCls = earned === 0 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900';
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 flex items-center justify-between gap-2">
+              <button type="button" data-pal-jump-item="${it.id}" class="text-left min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded-md text-[10.5px] font-extrabold ${pillCls}">-${ded}점 (${earned}/${it.max}점)</span>
+                  <span class="text-[11px] font-bold text-slate-500">${it.category} #${it.no}</span>
+                </div>
+                <div class="text-xs font-semibold text-slate-800 truncate mt-0.5">${escapeHtml(it.text)}</div>
+              </button>
+              <button type="button" data-pal-reset-item="${it.id}"
+                class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-600 hover:bg-slate-100">
+                만점 복원
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 5) 전체 19개 항목 현황 펼치기
+      const allWrap = document.getElementById('palAllItemsWrap');
+      allWrap.classList.toggle('hidden', !palState.showAllItems);
+      document.getElementById('btnPalToggleAllList').textContent = palState.showAllItems
+        ? '전체 19개 항목 현황 접기 ▲'
+        : '전체 19개 항목 현황 펼치기 ▼';
+
+      if (palState.showAllItems) {
+        document.getElementById('palAllItemsTable').innerHTML = PAL_ITEMS.map(it => {
+          const ded = getPalItemDeduction(rec, it);
+          const earned = it.max - ded;
+          const badgeCls = ded === 0
+            ? 'bg-emerald-100 text-emerald-800'
+            : (earned === 0 ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800');
+          return `
+            <button type="button" data-pal-jump-item="${it.id}"
+              class="w-full text-left rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3 py-2 flex items-center justify-between gap-2 transition">
+              <div class="min-w-0">
+                <span class="text-[10.5px] font-bold text-slate-400">${it.category} ${it.no}.</span>
+                <span class="text-xs font-medium text-slate-800 ml-1 break-keep">${escapeHtml(it.text)}</span>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${badgeCls}">${earned} / ${it.max}점</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 6) 감점사항 체크 버튼 상태 갱신
+      document.querySelectorAll('.pal-overspeed-btn').forEach(btn => {
+        const val = btn.dataset.palOverspeed === 'true';
+        const active = Boolean(rec.overspeed) === val;
+        if (active && val) btn.className = 'pal-overspeed-btn px-3 py-2 rounded-xl border-2 border-rose-600 bg-rose-600 text-white text-xs font-extrabold shadow-sm transition';
+        else if (active) btn.className = 'pal-overspeed-btn px-3 py-2 rounded-xl border-2 border-slate-500 bg-slate-700 text-white text-xs font-extrabold shadow-sm transition';
+        else btn.className = 'pal-overspeed-btn px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 text-xs font-bold transition';
+      });
+
+      document.querySelectorAll('.pal-timeover-btn').forEach(btn => {
+        const val = btn.dataset.palTimeover;
+        const active = (rec.timeOver || 'none') === val;
+        if (active && val === 'over10') btn.className = 'pal-timeover-btn px-2.5 py-2 rounded-xl border-2 border-rose-700 bg-rose-700 text-white text-xs font-extrabold shadow-sm transition';
+        else if (active && val === 'over5') btn.className = 'pal-timeover-btn px-2.5 py-2 rounded-xl border-2 border-amber-600 bg-amber-600 text-white text-xs font-extrabold shadow-sm transition';
+        else if (active) btn.className = 'pal-timeover-btn px-2.5 py-2 rounded-xl border-2 border-slate-500 bg-slate-700 text-white text-xs font-extrabold shadow-sm transition';
+        else btn.className = 'pal-timeover-btn px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 text-xs font-bold transition';
+      });
+
+      document.querySelectorAll('.pal-linetouch-btn').forEach(btn => {
+        const val = btn.dataset.palLinetouch;
+        const active = (rec.lineTouch || 'none') === val;
+        if (active && val === 'touch2') btn.className = 'pal-linetouch-btn px-2.5 py-2 rounded-xl border-2 border-rose-700 bg-rose-700 text-white text-xs font-extrabold shadow-sm transition';
+        else if (active && val === 'touch1') btn.className = 'pal-linetouch-btn px-2.5 py-2 rounded-xl border-2 border-amber-600 bg-amber-600 text-white text-xs font-extrabold shadow-sm transition';
+        else if (active) btn.className = 'pal-linetouch-btn px-2.5 py-2 rounded-xl border-2 border-slate-500 bg-slate-700 text-white text-xs font-extrabold shadow-sm transition';
+        else btn.className = 'pal-linetouch-btn px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 text-xs font-bold transition';
+      });
+    }
+
+    function renderPalletAll() {
+      renderPalPersonNavigation();
+      renderPalMetaAndScoreUI();
+      renderPalScoringSection();
+    }
+
+    function getPalletExportFileName() {
+      const first = palState.list[0];
+      const dateStr = (first?.evalDate || getTodayISO()).replace(/-/g, '');
+      const count = palState.list.length;
+      return `전동 팔레트 채점표_${dateStr}_${count}명`;
+    }
+
+    // A4 미리보기 HTML 생성 (전동 팔레트 트럭 인증평가 채점표 원본 양식 기준)
+    function buildPalletA4Html(rec, pageNo, totalPages) {
+      const sc = computePalletScores(rec);
+      const catCounts = {};
+      PAL_ITEMS.forEach(it => { catCounts[it.category] = (catCounts[it.category] || 0) + 1; });
+      const renderedCat = {};
+
+      const itemRowsHtml = PAL_ITEMS.map(it => {
+        const ded = getPalItemDeduction(rec, it);
+        const earned = it.max - ded;
+        let catTd = '';
+        if (!renderedCat[it.category]) {
+          renderedCat[it.category] = true;
+          catTd = `<td rowspan="${catCounts[it.category]}" class="pdf-center" style="font-weight:700; background:#fafafa;">${escapeHtml(it.category)}</td>`;
+        }
+
+        let criteriaTd = '';
+        if (it.mergeCriteriaNext) {
+          criteriaTd = `<td rowspan="2" colspan="2" class="pdf-center" style="white-space:pre-line;">${escapeHtml(it.criteria)}</td>`;
+        } else if (!it.mergeCriteriaContinue) {
+          criteriaTd = `<td colspan="2" class="pdf-center" style="white-space:pre-line;">${escapeHtml(it.criteria)}</td>`;
+        }
+
+        const scoreStyle = ded > 0 ? 'font-weight:800; color:#b91c1c; background:#fef2f2;' : 'font-weight:700;';
+        return `
+          <tr>
+            ${catTd}
+            <td class="pdf-center">${it.no}</td>
+            <td colspan="2" class="pdf-left">${escapeHtml(it.text)}</td>
+            <td class="pdf-center">${it.max}</td>
+            ${criteriaTd}
+            <td class="pdf-center" style="${scoreStyle}">${earned}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const overspeedDisplay = rec.overspeed ? '-10' : '-';
+      const timeOverDisplay = rec.timeOver === 'over10' ? '실격' : (rec.timeOver === 'over5' ? '-10' : '-');
+      const lineTouchDisplay = rec.lineTouch === 'touch2' ? '실격' : (rec.lineTouch === 'touch1' ? '-10' : '-');
+
+      const dedCellStyle = (val) => val === '실격'
+        ? 'font-weight:800; color:#b91c1c; background:#fee2e2;'
+        : (val === '-10' ? 'font-weight:800; color:#b91c1c; background:#fef2f2;' : '');
+
+      const testTimeText = formatPalletTestTime(rec.testMin, rec.testSec);
+      const etcText = (rec.etcDeduct || '').trim() || '-';
+      const totalStyle = sc.isDisqualified
+        ? 'font-size:12px; font-weight:800; color:#b91c1c; background:#fee2e2;'
+        : 'font-size:12px; font-weight:800; color:#1e3a5f; background:#eff6ff;';
+
+      return `
+        <div class="sup-a4-page">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; font-size:9px; color:#64748b;">
+            <span>HCM 안전보건 전동 팔레트 실기시험</span>
+            <span>${pageNo} / ${totalPages} 쪽</span>
+          </div>
+
+          <table class="pdf-table" style="margin-bottom:0;">
+            <colgroup>
+              <col style="width:10%"><col style="width:5%"><col style="width:20%"><col style="width:10%"><col style="width:11.5%"><col style="width:9.5%"><col style="width:23%"><col style="width:11%">
+            </colgroup>
+            <tr>
+              <th colspan="8" style="font-size:15px; font-weight:800; padding:9px 6px; background:#e2e8f0;">전동 팔레트 트럭 인증평가 채점표</th>
+            </tr>
+            <tr>
+              <th>날짜</th>
+              <td colspan="2" class="pdf-center">${escapeHtml(rec.evalDate || '-')}</td>
+              <th>감독관</th>
+              <td class="pdf-center">${escapeHtml(rec.supervisor || '-')}</td>
+              <th>파트</th>
+              <td colspan="2" class="pdf-center">${escapeHtml(rec.part || '-')}</td>
+            </tr>
+            <tr>
+              <th>시간</th>
+              <td colspan="2" class="pdf-center">${escapeHtml(rec.evalTime || '-')}</td>
+              <th>점수</th>
+              <td class="pdf-center" style="${totalStyle}">${escapeHtml(sc.displayScore)}</td>
+              <th>성명</th>
+              <td colspan="2" class="pdf-center" style="font-weight:700;">${escapeHtml(rec.name || '-')}</td>
+            </tr>
+            <tr>
+              <th>구분</th>
+              <th colspan="3">항목</th>
+              <th>배점</th>
+              <th colspan="2">평가기준</th>
+              <th>점수</th>
+            </tr>
+            ${itemRowsHtml}
+            <tr>
+              <td rowspan="3" class="pdf-center" style="font-weight:700; background:#fafafa;">감점</td>
+              <td class="pdf-center">1</td>
+              <td colspan="2" class="pdf-left">과속</td>
+              <td class="pdf-center">-10</td>
+              <td colspan="2" class="pdf-center">평가자 판단 시 과속 및 과격</td>
+              <td class="pdf-center" style="${dedCellStyle(overspeedDisplay)}">${overspeedDisplay}</td>
+            </tr>
+            <tr>
+              <td class="pdf-center">2</td>
+              <td colspan="2" class="pdf-left">시간 초과</td>
+              <td class="pdf-center">-10</td>
+              <td colspan="2" class="pdf-center" style="white-space:pre-line;">5분 초과 -10&#10;10분 초과 실격</td>
+              <td class="pdf-center" style="${dedCellStyle(timeOverDisplay)}">${timeOverDisplay}</td>
+            </tr>
+            <tr>
+              <td class="pdf-center">3</td>
+              <td colspan="2" class="pdf-left">라인 터치</td>
+              <td class="pdf-center">-10</td>
+              <td colspan="2" class="pdf-center" style="white-space:pre-line;">터치 1회 -10&#10;터치 2회 실격</td>
+              <td class="pdf-center" style="${dedCellStyle(lineTouchDisplay)}">${lineTouchDisplay}</td>
+            </tr>
+            <tr class="pdf-summary-row">
+              <th colspan="4">총계</th>
+              <td class="pdf-center" style="font-weight:800;">100</td>
+              <td colspan="2" class="pdf-center">-</td>
+              <td class="pdf-center" style="${totalStyle}">${escapeHtml(sc.tableScore)}</td>
+            </tr>
+            <tr>
+              <th rowspan="2" colspan="2">비고</th>
+              <th colspan="2">시험 시간</th>
+              <td colspan="4" class="pdf-center" style="font-weight:700;">${escapeHtml(testTimeText)}</td>
+            </tr>
+            <tr>
+              <th colspan="2">기타 감점</th>
+              <td colspan="4" class="pdf-center" style="white-space:pre-line; min-height:36px;">${escapeHtml(etcText)}</td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function openPalletPreviewModal() {
+      if (!palState.list.length) {
+        showToast('미리볼 채점표가 없습니다.', 'warning');
+        return;
+      }
+      const total = palState.list.length;
+      const body = document.getElementById('previewBody');
+      const label = document.getElementById('previewFileLabel');
+      const actionBtn = document.getElementById('btnPreviewExcel');
+
+      actionBtn.dataset.mode = 'pallet';
+      actionBtn.className = 'w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition';
+      actionBtn.textContent = `Word(.docx) 파일로 저장 (총 ${total}쪽)`;
+      label.textContent = `${getPalletExportFileName()}.docx`;
+
+      body.innerHTML = palState.list.map((rec, i) => buildPalletA4Html(rec, i + 1, total)).join('');
+
+      const modal = document.getElementById('previewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // 전동 팔레트 트럭 인증평가 채점표 1인 1쪽 Word(.docx) 섹션 XML 생성
+    function buildPalletDocxSectionXml(rec) {
+      const sc = computePalletScores(rec);
+      // 8열 고정 너비 (합계 10772 dxa, A4 유효폭)
+      const cols = [1050, 500, 2150, 1100, 1250, 1000, 2522, 1200];
+      const totalW = 10772;
+
+      const pCell = (text, opts = {}) => {
+        const w = opts.w || 1000;
+        const gridSpan = opts.colspan > 1 ? `<w:gridSpan w:val="${opts.colspan}"/>` : '';
+        const vMerge = opts.vMerge ? (opts.vMerge === 'restart' ? '<w:vMerge w:val="restart"/>' : '<w:vMerge/>') : '';
+        const shd = opts.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${opts.fill}"/>` : '';
+        const tcPr = `<w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${gridSpan}${vMerge}${shd}<w:vAlign w:val="center"/>` +
+          `<w:tcMar><w:top w:w="32" w:type="dxa"/><w:bottom w:w="32" w:type="dxa"/><w:left w:w="65" w:type="dxa"/><w:right w:w="65" w:type="dxa"/></w:tcMar></w:tcPr>`;
+        const runXml = text === '' ? '' : docxRun(text, { bold: opts.bold, sz: opts.sz ?? 16, color: opts.color });
+        const pXml = docxParagraph(runXml, { align: opts.align || 'center', before: 10, after: 10, line: 210 });
+        return `<w:tc>${tcPr}${pXml}</w:tc>`;
+      };
+
+      const rows = [];
+
+      // 1행: 제목
+      rows.push(
+        `<w:tr><w:trPr><w:trHeight w:val="560" w:hRule="atLeast"/></w:trPr>` +
+        pCell('전동 팔레트 트럭 인증평가 채점표', { w: totalW, colspan: 8, bold: true, sz: 26, color: '0F172A', fill: 'E2E8F0' }) +
+        `</w:tr>`
+      );
+
+      // 2행: 날짜 / 감독관 / 파트
+      rows.push(
+        `<w:tr><w:trPr><w:trHeight w:val="400" w:hRule="atLeast"/></w:trPr>` +
+        pCell('날짜', { w: cols[0], bold: true, fill: 'F1F5F9' }) +
+        pCell(rec.evalDate || '-', { w: cols[1] + cols[2], colspan: 2 }) +
+        pCell('감독관', { w: cols[3], bold: true, fill: 'F1F5F9' }) +
+        pCell(rec.supervisor || '-', { w: cols[4] }) +
+        pCell('파트', { w: cols[5], bold: true, fill: 'F1F5F9' }) +
+        pCell(rec.part || '-', { w: cols[6] + cols[7], colspan: 2 }) +
+        `</w:tr>`
+      );
+
+      // 3행: 시간 / 점수 / 성명
+      rows.push(
+        `<w:tr><w:trPr><w:trHeight w:val="400" w:hRule="atLeast"/></w:trPr>` +
+        pCell('시간', { w: cols[0], bold: true, fill: 'F1F5F9' }) +
+        pCell(rec.evalTime || '-', { w: cols[1] + cols[2], colspan: 2 }) +
+        pCell('점수', { w: cols[3], bold: true, fill: 'F1F5F9' }) +
+        pCell(sc.displayScore, {
+          w: cols[4],
+          bold: true,
+          sz: 18,
+          color: sc.isDisqualified ? 'B91C1C' : '1E3A5F',
+          fill: sc.isDisqualified ? 'FEE2E2' : 'EFF6FF'
+        }) +
+        pCell('성명', { w: cols[5], bold: true, fill: 'F1F5F9' }) +
+        pCell(rec.name || '-', { w: cols[6] + cols[7], colspan: 2, bold: true }) +
+        `</w:tr>`
+      );
+
+      // 4행: 채점 헤더
+      rows.push(
+        `<w:tr><w:trPr><w:trHeight w:val="400" w:hRule="atLeast"/></w:trPr>` +
+        pCell('구분', { w: cols[0], bold: true, fill: 'E2E8F0' }) +
+        pCell('항목', { w: cols[1] + cols[2] + cols[3], colspan: 3, bold: true, fill: 'E2E8F0' }) +
+        pCell('배점', { w: cols[4], bold: true, fill: 'E2E8F0' }) +
+        pCell('평가기준', { w: cols[5] + cols[6], colspan: 2, bold: true, fill: 'E2E8F0' }) +
+        pCell('점수', { w: cols[7], bold: true, fill: 'E2E8F0' }) +
+        `</w:tr>`
+      );
+
+      // 5~23행: 19개 채점 항목
+      let prevCat = '';
+      PAL_ITEMS.forEach(it => {
+        const isFirst = it.category !== prevCat;
+        prevCat = it.category;
+        const ded = getPalItemDeduction(rec, it);
+        const earned = it.max - ded;
+
+        const critOpts = { w: cols[5] + cols[6], colspan: 2, sz: 15, align: 'center' };
+        let critText = it.criteria;
+        if (it.mergeCriteriaNext) {
+          critOpts.vMerge = 'restart';
+        } else if (it.mergeCriteriaContinue) {
+          critOpts.vMerge = 'continue';
+          critText = '';
+        }
+
+        rows.push(
+          `<w:tr><w:trPr><w:trHeight w:val="410" w:hRule="atLeast"/></w:trPr>` +
+          pCell(isFirst ? it.category : '', { w: cols[0], bold: true, sz: 15, fill: 'FAFAFA', vMerge: isFirst ? 'restart' : 'continue' }) +
+          pCell(String(it.no), { w: cols[1], sz: 15 }) +
+          pCell(it.text, { w: cols[2] + cols[3], colspan: 2, sz: 15, align: 'left' }) +
+          pCell(String(it.max), { w: cols[4], sz: 15 }) +
+          pCell(critText, critOpts) +
+          pCell(String(earned), {
+            w: cols[7],
+            bold: true,
+            sz: 15,
+            color: ded > 0 ? 'B91C1C' : '0F172A',
+            fill: ded > 0 ? 'FEF2F2' : undefined
+          }) +
+          `</w:tr>`
+        );
+      });
+
+      // 24~26행: 감점 3개 항목
+      const overspeedVal = rec.overspeed ? '-10' : '-';
+      const timeOverVal = rec.timeOver === 'over10' ? '실격' : (rec.timeOver === 'over5' ? '-10' : '-');
+      const lineTouchVal = rec.lineTouch === 'touch2' ? '실격' : (rec.lineTouch === 'touch1' ? '-10' : '-');
+
+      const dedRows = [
+        { no: '1', name: '과속', max: '-10', criteria: '평가자 판단 시 과속 및 과격', val: overspeedVal, first: true },
+        { no: '2', name: '시간 초과', max: '-10', criteria: '5분 초과 -10\n10분 초과 실격', val: timeOverVal, first: false },
+        { no: '3', name: '라인 터치', max: '-10', criteria: '터치 1회 -10\n터치 2회 실격', val: lineTouchVal, first: false }
+      ];
+
+      dedRows.forEach(dr => {
+        const isDq = dr.val === '실격';
+        const isPen = dr.val === '-10';
+        rows.push(
+          `<w:tr><w:trPr><w:trHeight w:val="450" w:hRule="atLeast"/></w:trPr>` +
+          pCell(dr.first ? '감점' : '', { w: cols[0], bold: true, sz: 15, fill: 'FAFAFA', vMerge: dr.first ? 'restart' : 'continue' }) +
+          pCell(dr.no, { w: cols[1], sz: 15 }) +
+          pCell(dr.name, { w: cols[2] + cols[3], colspan: 2, sz: 15, align: 'left' }) +
+          pCell(dr.max, { w: cols[4], sz: 15 }) +
+          pCell(dr.criteria, { w: cols[5] + cols[6], colspan: 2, sz: 15, align: 'center' }) +
+          pCell(dr.val, {
+            w: cols[7],
+            bold: isDq || isPen,
+            sz: 15,
+            color: (isDq || isPen) ? 'B91C1C' : '0F172A',
+            fill: isDq ? 'FEE2E2' : (isPen ? 'FEF2F2' : undefined)
+          }) +
+          `</w:tr>`
+        );
+      });
+
+      // 27행: 총계
+      rows.push(
+        `<w:tr><w:trPr><w:trHeight w:val="420" w:hRule="atLeast"/></w:trPr>` +
+        pCell('총계', { w: cols[0] + cols[1] + cols[2] + cols[3], colspan: 4, bold: true, sz: 16, fill: 'F1F5F9' }) +
+        pCell('100', { w: cols[4], bold: true, sz: 16, fill: 'F8FAFC' }) +
+        pCell('-', { w: cols[5] + cols[6], colspan: 2, sz: 16, fill: 'F8FAFC' }) +
+        pCell(sc.tableScore, {
+          w: cols[7],
+          bold: true,
+          sz: 18,
+          color: sc.isDisqualified ? 'B91C1C' : '1E3A5F',
+          fill: sc.isDisqualified ? 'FEE2E2' : 'EFF6FF'
+        }) +
+        `</w:tr>`
+      );
+
+      // 28~29행: 비고 (시험 시간 / 기타 감점)
+      const testTimeText = formatPalletTestTime(rec.testMin, rec.testSec);
+      const etcText = (rec.etcDeduct || '').trim() || '-';
+
+      rows.push(
+        `<w:tr><w:trPr><w:trHeight w:val="430" w:hRule="atLeast"/></w:trPr>` +
+        pCell('비고', { w: cols[0] + cols[1], colspan: 2, bold: true, sz: 16, fill: 'F1F5F9', vMerge: 'restart' }) +
+        pCell('시험 시간', { w: cols[2] + cols[3], colspan: 2, bold: true, sz: 16, fill: 'F8FAFC' }) +
+        pCell(testTimeText, { w: cols[4] + cols[5] + cols[6] + cols[7], colspan: 4, bold: true, sz: 16 }) +
+        `</w:tr>`
+      );
+
+      rows.push(
+        `<w:tr><w:trPr><w:trHeight w:val="700" w:hRule="atLeast"/></w:trPr>` +
+        pCell('', { w: cols[0] + cols[1], colspan: 2, fill: 'F1F5F9', vMerge: 'continue' }) +
+        pCell('기타 감점', { w: cols[2] + cols[3], colspan: 2, bold: true, sz: 16, fill: 'F8FAFC' }) +
+        pCell(etcText, { w: cols[4] + cols[5] + cols[6] + cols[7], colspan: 4, sz: 15 }) +
+        `</w:tr>`
+      );
+
+      return docxTable(cols, rows.join(''));
+    }
+
+    async function exportPalletWord() {
+      if (!palState.list.length) {
+        showToast('저장할 채점표가 없습니다.', 'warning');
+        return;
+      }
+
+      showLoading(`전동 팔레트 채점표 Word(.docx)를 생성하는 중... (총 ${palState.list.length}쪽)`);
+      try {
+        const pagesXml = palState.list.map((rec, idx) => {
+          const pageBody = buildPalletDocxSectionXml(rec);
+          const pageBreak = idx < palState.list.length - 1
+            ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+            : '';
+          return pageBody + pageBreak;
+        }).join('');
+
+        const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+          `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ` +
+          `xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+          `<w:body>${pagesXml}` +
+          `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>` +
+          `<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="280" w:footer="280" w:gutter="0"/>` +
+          `</w:sectPr></w:body></w:document>`;
+
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+          `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+          `<Default ContentType="application/vnd.openxmlformats-package.relationships+xml" Extension="rels"/>` +
+          `<Default ContentType="application/xml" Extension="xml"/>` +
+          `<Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml" PartName="/word/document.xml"/>` +
+          `</Types>`;
+
+        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+          `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+          `<Relationship Id="rId1" Target="word/document.xml" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"/>` +
+          `</Relationships>`;
+
+        const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+          `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>`;
+
+        const zip = new JSZip();
+        zip.file('[Content_Types].xml', contentTypesXml);
+        zip.file('_rels/.rels', rootRelsXml);
+        zip.file('word/document.xml', documentXml);
+        zip.file('word/_rels/document.xml.rels', docRelsXml);
+
+        const blob = await zip.generateAsync({
+          type: 'blob',
+          mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        });
+
+        const fileName = getPalletExportFileName();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${fileName}.docx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        showToast(`${fileName}.docx 저장 완료`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Word 생성 오류: ' + err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function addPalletPerson() {
+      const current = getCurrentPal();
+      // 날짜, 감독관, 시간 자동 승계
+      const nextRec = createPalletRecord(current);
+      palState.list.push(nextRec);
+      palState.currentIndex = palState.list.length - 1;
+      palState.selectedItemId = 'p1';
+      savePalStorage();
+      renderPalletAll();
+      scrollToTopSmooth();
+      showToast('다음 응시자 채점표가 추가되었습니다. (날짜·감독관·시간 승계됨)', 'success');
+    }
+
+    function setCurrentPalItemDeduction(newDed) {
+      const rec = getCurrentPal();
+      const selItem = PAL_ITEMS.find(it => it.id === palState.selectedItemId) || PAL_ITEMS[0];
+      const clamped = Math.min(selItem.max, Math.max(0, Math.floor(newDed)));
+      if (clamped === 0) delete rec.deductions[selItem.id];
+      else rec.deductions[selItem.id] = clamped;
+      savePalStorage();
+      renderPalScoringSection();
+      renderPalMetaAndScoreUI();
+      renderPalPersonNavigation();
+    }
+
+    function initPalletEvents() {
+      // 인원 추가 버튼 (모바일 바 / PC 사이드바 / 메인 하단 카드)
+      ['btnPalAddMobileBar', 'btnPalAddSide', 'btnPalAddMain'].forEach(id => {
+        document.getElementById(id).addEventListener('click', addPalletPerson);
+      });
+
+      // A4 미리보기 & Word 저장 버튼
+      document.getElementById('btnPalPreviewA4').addEventListener('click', openPalletPreviewModal);
+      ['btnPalExportWordTop', 'btnPalExportWordSide', 'btnPalExportWordMobile'].forEach(id => {
+        document.getElementById(id).addEventListener('click', exportPalletWord);
+      });
+
+      // 인원 선택 (PC 사이드바)
+      document.getElementById('palSidebarPersonList').addEventListener('click', (e) => {
+        const el = e.target.closest('[data-pal-select]');
+        if (!el) return;
+        palState.currentIndex = Number(el.dataset.palSelect);
+        savePalStorage();
+        renderPalletAll();
+        scrollToTopSmooth();
+      });
+
+      // 채점표 선택 (모바일 상단 드롭다운)
+      document.getElementById('palMobilePersonSelect').addEventListener('change', (e) => {
+        const idx = Number(e.target.value);
+        if (isNaN(idx) || idx < 0 || idx >= palState.list.length) return;
+        palState.currentIndex = idx;
+        savePalStorage();
+        renderPalletAll();
+        scrollToTopSmooth();
+      });
+
+      // 현재 채점표 초기화 / 삭제 / 전체 초기화
+      document.getElementById('btnPalResetCurrent').addEventListener('click', async () => {
+        const ok = await openDialog({
+          title: '현재 채점표 초기화',
+          message: '현재 선택된 응시자의 채점 내용을 초기화할까요?',
+          confirmText: '초기화',
+          cancelText: '취소',
+          danger: true
+        });
+        if (!ok) return;
+        palState.list[palState.currentIndex] = createPalletRecord();
+        palState.selectedItemId = 'p1';
+        savePalStorage();
+        renderPalletAll();
+        showToast('현재 채점표가 초기화되었습니다.', 'info');
+      });
+
+      document.getElementById('btnPalDeleteCurrent').addEventListener('click', async () => {
+        if (palState.list.length <= 1) {
+          showToast('최소 1명의 채점표는 유지되어야 합니다. 초기화 버튼을 이용해 주세요.', 'warning');
+          return;
+        }
+        const cur = getCurrentPal();
+        const ok = await openDialog({
+          title: '응시자 삭제',
+          message: `'${cur.name.trim() || `응시자 ${palState.currentIndex + 1}`}' 채점표를 목록에서 삭제할까요?`,
+          confirmText: '삭제',
+          cancelText: '취소',
+          danger: true
+        });
+        if (!ok) return;
+        palState.list.splice(palState.currentIndex, 1);
+        palState.currentIndex = Math.max(0, palState.currentIndex - 1);
+        savePalStorage();
+        renderPalletAll();
+        showToast('응시자 채점표가 삭제되었습니다.', 'info');
+      });
+
+      ['btnPalClearAll', 'btnPalClearAllMobile'].forEach(id => {
+        document.getElementById(id).addEventListener('click', async () => {
+          const ok = await openDialog({
+            title: '전체 평가 목록 초기화',
+            message: `작성 중인 총 ${palState.list.length}명의 전동 팔레트 채점표를 모두 삭제하고 새로 시작할까요?`,
+            confirmText: '전체 초기화',
+            cancelText: '취소',
+            danger: true
+          });
+          if (!ok) return;
+          palState.list = [createPalletRecord()];
+          palState.currentIndex = 0;
+          palState.selectedItemId = 'p1';
+          savePalStorage();
+          renderPalletAll();
+          showToast('전체 채점 목록이 초기화되었습니다.', 'info');
+        });
+      });
+
+      // 기본 정보 입력 바인딩
+      const bindPalField = (id, key, refreshNav = false) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const rec = getCurrentPal();
+          rec[key] = e.target.value;
+          savePalStorage();
+          if (refreshNav) {
+            renderPalPersonNavigation();
+            const sc = computePalletScores(rec);
+            document.getElementById('palCurrentSubLabel').textContent =
+              `${rec.name.trim() || '성명 미입력'} · ${rec.part.trim() || '파트 미입력'} · 최종 ${sc.displayScore}`;
+          }
+        });
+      };
+      bindPalField('palEvalDate', 'evalDate');
+      bindPalField('palSupervisor', 'supervisor');
+      bindPalField('palPart', 'part', true);
+      bindPalField('palEvalTime', 'evalTime', true);
+      bindPalField('palName', 'name', true);
+      bindPalField('palEtcDeduct', 'etcDeduct');
+
+      // 시험 시간(분/초) 바인딩
+      const updateTestTime = () => {
+        const rec = getCurrentPal();
+        rec.testMin = document.getElementById('palTestMin').value;
+        rec.testSec = document.getElementById('palTestSec').value;
+        document.getElementById('palTestTimePreview').textContent = `표기: ${formatPalletTestTime(rec.testMin, rec.testSec)}`;
+        savePalStorage();
+      };
+      document.getElementById('palTestMin').addEventListener('input', updateTestTime);
+      document.getElementById('palTestSec').addEventListener('input', updateTestTime);
+      document.getElementById('palTestSec').addEventListener('change', (e) => {
+        if (e.target.value !== '') {
+          const clamped = Math.min(59, Math.max(0, parseInt(e.target.value, 10) || 0));
+          e.target.value = String(clamped);
+          updateTestTime();
+        }
+      });
+
+      // 채점 항목 드롭다운 및 감점 버튼
+      document.getElementById('palItemSelect').addEventListener('change', (e) => {
+        palState.selectedItemId = e.target.value;
+        renderPalScoringSection();
+      });
+
+      document.getElementById('btnPalDeductMinus1').addEventListener('click', () => {
+        const rec = getCurrentPal();
+        const item = PAL_ITEMS.find(it => it.id === palState.selectedItemId) || PAL_ITEMS[0];
+        setCurrentPalItemDeduction(getPalItemDeduction(rec, item) + 1);
+      });
+
+      document.getElementById('btnPalDeductPlus1').addEventListener('click', () => {
+        const rec = getCurrentPal();
+        const item = PAL_ITEMS.find(it => it.id === palState.selectedItemId) || PAL_ITEMS[0];
+        setCurrentPalItemDeduction(getPalItemDeduction(rec, item) - 1);
+      });
+
+      document.getElementById('btnPalDeductReset').addEventListener('click', () => {
+        setCurrentPalItemDeduction(0);
+      });
+
+      document.getElementById('btnPalDeductZero').addEventListener('click', () => {
+        const item = PAL_ITEMS.find(it => it.id === palState.selectedItemId) || PAL_ITEMS[0];
+        setCurrentPalItemDeduction(item.max);
+      });
+
+      document.getElementById('palDeductButtons').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pal-set-deduct]');
+        if (!btn) return;
+        setCurrentPalItemDeduction(Number(btn.dataset.palSetDeduct));
+      });
+
+      document.getElementById('btnPalPrevItem').addEventListener('click', () => {
+        const idx = PAL_ITEMS.findIndex(it => it.id === palState.selectedItemId);
+        palState.selectedItemId = PAL_ITEMS[(idx - 1 + PAL_ITEMS.length) % PAL_ITEMS.length].id;
+        renderPalScoringSection();
+      });
+
+      document.getElementById('btnPalNextItem').addEventListener('click', () => {
+        const idx = PAL_ITEMS.findIndex(it => it.id === palState.selectedItemId);
+        palState.selectedItemId = PAL_ITEMS[(idx + 1) % PAL_ITEMS.length].id;
+        renderPalScoringSection();
+      });
+
+      document.getElementById('btnPalAllFull').addEventListener('click', () => {
+        const rec = getCurrentPal();
+        rec.deductions = {};
+        savePalStorage();
+        renderPalletAll();
+        showToast('모든 채점 항목이 만점으로 초기화되었습니다.', 'info');
+      });
+
+      document.getElementById('btnPalToggleAllList').addEventListener('click', () => {
+        palState.showAllItems = !palState.showAllItems;
+        renderPalScoringSection();
+      });
+
+      ['palModifiedList', 'palAllItemsTable'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          const resetBtn = e.target.closest('[data-pal-reset-item]');
+          if (resetBtn) {
+            const rec = getCurrentPal();
+            delete rec.deductions[resetBtn.dataset.palResetItem];
+            savePalStorage();
+            renderPalletAll();
+            return;
+          }
+          const jumpBtn = e.target.closest('[data-pal-jump-item]');
+          if (jumpBtn) {
+            palState.selectedItemId = jumpBtn.dataset.palJumpItem;
+            renderPalScoringSection();
+          }
+        });
+      });
+
+      // 감점사항 간편 체크 (과속 / 시간 초과 / 라인 터치)
+      document.querySelectorAll('.pal-overspeed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = getCurrentPal();
+          rec.overspeed = btn.dataset.palOverspeed === 'true';
+          savePalStorage();
+          renderPalletAll();
+        });
+      });
+
+      document.querySelectorAll('.pal-timeover-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = getCurrentPal();
+          rec.timeOver = btn.dataset.palTimeover;
+          savePalStorage();
+          renderPalletAll();
+        });
+      });
+
+      document.querySelectorAll('.pal-linetouch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = getCurrentPal();
+          rec.lineTouch = btn.dataset.palLinetouch;
+          savePalStorage();
+          renderPalletAll();
+        });
+      });
+    }
+
     // 앱 초기 구동
     document.addEventListener('DOMContentLoaded', () => {
       initEvents();
       initSupervisorEvents();
+      initPalletEvents();
       navigateToPage('home');
     });
   </script>
