@@ -4979,15 +4979,15 @@
     }
 
     function getSupExportFileName() {
-      const first = supState.list[0];
-      const dateStr = (first?.evalDate || getTodayISO()).replace(/-/g, '');
       const count = supState.list.length;
-      if (count === 1) {
-        const who = sanitizeFilename(first?.name) || '미지정';
-        const kind = first?.type === 'day' ? '주간' : '교대';
-        return `관리감독자 평가서_${kind}_${who}_${dateStr}`;
+      const depts = supState.list.map(rec => (rec?.department || '').trim());
+      const uniqueDepts = new Set(depts);
+      let deptLabel = '혼합';
+      if (uniqueDepts.size === 1) {
+        const onlyDept = sanitizeFilename(depts[0]);
+        deptLabel = onlyDept || '미지정';
       }
-      return `관리감독자 평가서_${count}명_${dateStr}`;
+      return `관리감독자 평가서_${deptLabel}_${count}명`;
     }
 
     function openSupPreviewModal() {
@@ -5774,8 +5774,8 @@
       { id: 'p12', category: '작업',   catTotal: 50, no: 1, text: '돌발 (리버스 안전스위치)', max: 5, criteria: '안전스위치 정상작동 여부' },
       { id: 'p13', category: '작업',   catTotal: 50, no: 2, text: '화물 적재', max: 6, criteria: '정위치 적재' },
       { id: 'p14', category: '작업',   catTotal: 50, no: 3, text: '화물 하차', max: 6, criteria: '하차위치 20cm 초과' },
-      { id: 'p15', category: '작업',   catTotal: 50, no: 4, text: 'T자 구간 전진 주행', max: 8, criteria: '-', mergeCriteriaNext: true },
-      { id: 'p16', category: '작업',   catTotal: 50, no: 5, text: 'T자 구간 후진 주행', max: 8, criteria: '-', mergeCriteriaContinue: true },
+      { id: 'p15', category: '작업',   catTotal: 50, no: 4, text: 'T자 구간 전진 주행', max: 8, criteria: '-' },
+      { id: 'p16', category: '작업',   catTotal: 50, no: 5, text: 'T자 구간 후진 주행', max: 8, criteria: '-' },
       { id: 'p17', category: '작업',   catTotal: 50, no: 6, text: '화물 적재 후 전진 주행', max: 6, criteria: '화물 흔들림 여부', mergeCriteriaNext: true },
       { id: 'p18', category: '작업',   catTotal: 50, no: 7, text: '화물 적재 후 후진 주행', max: 6, criteria: '화물 흔들림 여부', mergeCriteriaContinue: true },
       { id: 'p19', category: '작업',   catTotal: 50, no: 8, text: '팔레트 포크 삽입 정도', max: 5, criteria: '남은 부분 20cm 이상' }
@@ -6211,7 +6211,7 @@
           <tr>
             ${catTd}
             <td class="pdf-center">${it.no}</td>
-            <td colspan="2" class="pdf-left">${escapeHtml(it.text)}</td>
+            <td colspan="2" class="pdf-center">${escapeHtml(it.text)}</td>
             <td class="pdf-center">${it.max}</td>
             ${criteriaTd}
             <td class="pdf-center" style="${scoreStyle}">${earned}</td>
@@ -6274,21 +6274,21 @@
             <tr>
               <td rowspan="3" class="pdf-center" style="font-weight:700; background:#fafafa;">감점</td>
               <td class="pdf-center">1</td>
-              <td colspan="2" class="pdf-left">과속</td>
+              <td colspan="2" class="pdf-center">과속</td>
               <td class="pdf-center">-10</td>
               <td colspan="2" class="pdf-center">평가자 판단 시 과속 및 과격</td>
               <td class="pdf-center" style="${dedCellStyle(overspeedDisplay)}">${overspeedDisplay}</td>
             </tr>
             <tr>
               <td class="pdf-center">2</td>
-              <td colspan="2" class="pdf-left">시간 초과</td>
+              <td colspan="2" class="pdf-center">시간 초과</td>
               <td class="pdf-center">-10</td>
               <td colspan="2" class="pdf-center" style="white-space:pre-line;">5분 초과 -10&#10;10분 초과 실격</td>
               <td class="pdf-center" style="${dedCellStyle(timeOverDisplay)}">${timeOverDisplay}</td>
             </tr>
             <tr>
               <td class="pdf-center">3</td>
-              <td colspan="2" class="pdf-left">라인 터치</td>
+              <td colspan="2" class="pdf-center">라인 터치</td>
               <td class="pdf-center">-10</td>
               <td colspan="2" class="pdf-center" style="white-space:pre-line;">터치 1회 -10&#10;터치 2회 실격</td>
               <td class="pdf-center" style="${dedCellStyle(lineTouchDisplay)}">${lineTouchDisplay}</td>
@@ -6425,7 +6425,7 @@
           `<w:tr><w:trPr><w:trHeight w:val="410" w:hRule="atLeast"/></w:trPr>` +
           pCell(isFirst ? it.category : '', { w: cols[0], bold: true, sz: 15, fill: 'FAFAFA', vMerge: isFirst ? 'restart' : 'continue' }) +
           pCell(String(it.no), { w: cols[1], sz: 15 }) +
-          pCell(it.text, { w: cols[2] + cols[3], colspan: 2, sz: 15, align: 'left' }) +
+          pCell(it.text, { w: cols[2] + cols[3], colspan: 2, sz: 15, align: 'center' }) +
           pCell(String(it.max), { w: cols[4], sz: 15 }) +
           pCell(critText, critOpts) +
           pCell(String(earned), {
@@ -6457,7 +6457,7 @@
           `<w:tr><w:trPr><w:trHeight w:val="450" w:hRule="atLeast"/></w:trPr>` +
           pCell(dr.first ? '감점' : '', { w: cols[0], bold: true, sz: 15, fill: 'FAFAFA', vMerge: dr.first ? 'restart' : 'continue' }) +
           pCell(dr.no, { w: cols[1], sz: 15 }) +
-          pCell(dr.name, { w: cols[2] + cols[3], colspan: 2, sz: 15, align: 'left' }) +
+          pCell(dr.name, { w: cols[2] + cols[3], colspan: 2, sz: 15, align: 'center' }) +
           pCell(dr.max, { w: cols[4], sz: 15 }) +
           pCell(dr.criteria, { w: cols[5] + cols[6], colspan: 2, sz: 15, align: 'center' }) +
           pCell(dr.val, {
